@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Combobox } from "@/components/ui/combobox";
@@ -10,6 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { ConfirmDeleteButton } from "@/components/ui/confirm-delete-button";
 import { Save, X, Video, FileQuestion, BookOpen, Plus, Trash2, CheckCircle2, Circle, Upload, FileText, Image as ImageIcon, File, Link as LinkIcon, Pencil, RefreshCw } from "lucide-react";
 import { getMuxPlaybackId, getYouTubeId } from "@/lib/video-url";
+import { MuxPreviewPlayer } from "@/components/instructor/mux-preview-player";
 import type {
   CourseLesson,
   QuizQuestion,
@@ -32,7 +32,6 @@ import { uploadAttachmentDirect } from "@/lib/upload-cloudinary-attachment";
 import { contar } from "@/lib/plural";
 // Usamos rutas API REST en lugar de server actions para evitar
 // el "Failed to fetch" que ocurre por timeouts/serialización de server actions
-const MuxPlayer = dynamic(() => import("@mux/mux-player-react"), { ssr: false });
 
 async function createMuxUploadUrlViaApi(lessonTitle?: string) {
   const res = await fetch("/api/mux/upload-url", {
@@ -711,11 +710,7 @@ export const LessonEditor = ({ lesson, onSave, onCancel, courseId }: LessonEdito
                           <div className="mt-3 space-y-3">
                             <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
                               {muxId ? (
-                                <MuxPlayer
-                                  playbackId={muxId}
-                                  streamType="on-demand"
-                                  className="h-full w-full"
-                                />
+                                <MuxPreviewPlayer playbackId={muxId} />
                               ) : ytId ? (
                                 <iframe
                                   src={`https://www.youtube.com/embed/${ytId}`}

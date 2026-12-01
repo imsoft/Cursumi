@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef } from "react";
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -19,8 +18,8 @@ import {
 import type { CourseLesson, QuizQuestion, EvaluationCriterion, CourseFile, CourseResource, SectionMinigame } from "./course-types";
 import { SectionActivityEditor } from "./section-activity-editor";
 import { getMuxPlaybackId, getYouTubeId } from "@/lib/video-url";
+import { MuxPreviewPlayer } from "@/components/instructor/mux-preview-player";
 
-const MuxPlayer = dynamic(() => import("@mux/mux-player-react"), { ssr: false });
 // API routes en lugar de server actions (más robustos, evitan "Failed to fetch")
 async function createMuxUploadUrlViaApi(params: { courseId?: string; lessonId?: string; lessonTitle?: string }) {
   const res = await fetch("/api/mux/upload-url", {
@@ -510,7 +509,7 @@ export function LessonPageClient({ courseId, lesson }: LessonPageClientProps) {
                     <div className="space-y-3">
                       <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
                         {muxId ? (
-                          <MuxPlayer playbackId={muxId} streamType="on-demand" className="h-full w-full" />
+                          <MuxPreviewPlayer playbackId={muxId} />
                         ) : ytId ? (
                           <iframe
                             src={`https://www.youtube.com/embed/${ytId}`}

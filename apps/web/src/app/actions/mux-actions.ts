@@ -45,20 +45,21 @@ export async function createMuxUploadUrl(
   corsOrigin = "*",
   metadata?: { courseId?: string; lessonId?: string; lessonTitle?: string },
 ) {
-  await requireSession(); // asegurar usuario
+  const session = await requireSession(); // asegurar usuario
   const { tokenId, tokenSecret } = requireMuxEnv();
 
   const authHeader = Buffer.from(`${tokenId}:${tokenSecret}`).toString("base64");
 
-  // passthrough es un string libre que aparece en el dashboard de Mux
-  const passthrough = metadata
-    ? JSON.stringify({
-        platform: "cursumi",
-        courseId: metadata.courseId,
-        lessonId: metadata.lessonId,
-        lessonTitle: metadata.lessonTitle,
-      })
-    : JSON.stringify({ platform: "cursumi" });
+  // passthrough es un string libre que aparece en el dashboard de Mux (máx. 255
+  // caracteres, por eso se recorta el título). userId es quien puede ver la
+  // vista previa antes de que la lección exista en la base (lib/mux-preview.ts).
+  const passthrough = JSON.stringify({
+    platform: "cursumi",
+    userId: session.user.id,
+    courseId: metadata?.courseId,
+    lessonId: metadata?.lessonId,
+    lessonTitle: metadata?.lessonTitle?.slice(0, 50),
+  });
 
   const response = await fetch(MUX_UPLOAD_ENDPOINT, {
     method: "POST",
