@@ -76,6 +76,10 @@ export async function createMuxUploadUrl(
         // solo pasar el enlace. Si no hay llaves, se cae a `public` para no
         // dejar de funcionar (ver scripts/mux-migrar-a-firmado.ts).
         playback_policy: [muxSigningConfigurado() ? "signed" : "public"],
+        // Fijo en `basic`: es el único nivel cuyo procesamiento al subir es
+        // gratis. Sin esto manda el valor por defecto de la cuenta de Mux, que
+        // puede cambiarse en su panel y empezar a cobrar por minuto subido.
+        video_quality: "basic",
         passthrough,
       },
     }),
