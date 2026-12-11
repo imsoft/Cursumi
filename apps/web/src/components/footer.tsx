@@ -138,6 +138,17 @@ export const Footer = () => {
           </div>
         </div>
       </div>
+      <div className="mx-auto max-w-6xl px-4 pb-6 text-xs text-muted-foreground/60">
+        Desarrollado por{" "}
+        <a
+          href="https://www.imsoft.io/es"
+          target="_blank"
+          rel="noopener"
+          className="underline-offset-4 transition hover:text-foreground hover:underline"
+        >
+          imSoft
+        </a>
+      </div>
     </footer>
   );
 };
