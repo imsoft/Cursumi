@@ -23,28 +23,53 @@ async function muxGet<T>(ruta: string): Promise<T | null> {
     headers: { Authorization: `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}` },
     cache: "no-store",
   });
-  if (res.status === 404) return null;
+  // Mux contesta 400 ("Failed to parse ID") a un id que no existe, no 404.
+  if (res.status === 404 || res.status === 400) return null;
   if (!res.ok) throw new Error(`Mux ${ruta}: ${res.status}`);
   return (await res.json()) as T;
 }
 
-/** Quién subió el video según Mux; null si el video es anterior a ese dato. */
-async function quienLoSubio(playbackId: string): Promise<string | null> {
+/**
+ * Estado del video en Mux. Recién subido está en `preparing` durante segundos o
+ * minutos según su duración: si el reproductor se monta antes, Mux contesta
+ * "Video is not currently available" aunque el video esté bien.
+ * `desconocido` = no se pudo consultar (sin llaves de API o id que no existe).
+ */
+export type EstadoVideo = "preparing" | "ready" | "errored" | "desconocido";
+
+export type InfoVideo = { autor: string | null; estado: EstadoVideo };
+
+/** Quién subió el video y en qué estado está, con una sola vuelta a Mux. */
+export async function infoVideoMux(playbackId: string): Promise<InfoVideo> {
   const ref = await muxGet<{ data: { object?: { type: string; id: string } } }>(
     `/playback-ids/${playbackId}`,
   );
-  if (ref?.data.object?.type !== "asset") return null;
-  const asset = await muxGet<{ data: { passthrough?: string } }>(`/assets/${ref.data.object.id}`);
+  if (ref?.data.object?.type !== "asset") return { autor: null, estado: "desconocido" };
+
+  const asset = await muxGet<{ data: { passthrough?: string; status?: string } }>(
+    `/assets/${ref.data.object.id}`,
+  );
+  const status = asset?.data.status;
+  const estado: EstadoVideo =
+    status === "ready" || status === "preparing" || status === "errored" ? status : "desconocido";
+
+  let autor: string | null = null;
   try {
     const datos = JSON.parse(asset?.data.passthrough ?? "{}") as { userId?: unknown } | null;
-    return typeof datos?.userId === "string" ? datos.userId : null;
+    if (typeof datos?.userId === "string") autor = datos.userId;
   } catch {
-    return null;
+    // passthrough que no es JSON: video anterior, sin autor registrado.
   }
+  return { autor, estado };
 }
 
-export async function puedeVerVistaPrevia(playbackId: string, userId: string): Promise<boolean> {
-  const autor = await quienLoSubio(playbackId);
+/** `info` evita repetir la consulta a Mux cuando el llamador ya la hizo. */
+export async function puedeVerVistaPrevia(
+  playbackId: string,
+  userId: string,
+  info?: InfoVideo,
+): Promise<boolean> {
+  const { autor } = info ?? (await infoVideoMux(playbackId));
   if (autor) return autor === userId;
 
   const candidatas = await prisma.lesson.findMany({
