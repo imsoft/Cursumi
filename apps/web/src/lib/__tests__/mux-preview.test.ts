@@ -5,14 +5,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const findMany = vi.fn();
 vi.mock("@/lib/prisma", () => ({ prisma: { lesson: { findMany } } }));
 
-const { puedeVerVistaPrevia } = await import("@/lib/mux-preview");
+const { puedeVerVistaPrevia, infoVideoMux } = await import("@/lib/mux-preview");
 
-function muxResponde(passthrough: string | undefined) {
+function muxResponde(passthrough: string | undefined, status = "ready") {
   vi.stubGlobal("fetch", vi.fn(async (url: string) =>
     Response.json(
       url.includes("/playback-ids/")
         ? { data: { object: { type: "asset", id: "asset1" } } }
-        : { data: { passthrough } },
+        : { data: { passthrough, status } },
     ),
   ));
 }
@@ -60,5 +60,33 @@ describe("puedeVerVistaPrevia", () => {
     expect(await puedeVerVistaPrevia("abc", "yo")).toBe(false);
     findMany.mockResolvedValue([leccion("yo", "abcdef")]);
     expect(await puedeVerVistaPrevia("abc", "yo")).toBe(false);
+  });
+});
+
+describe("infoVideoMux", () => {
+  it("avisa que el video sigue procesándose", async () => {
+    muxResponde(JSON.stringify({ userId: "yo" }), "preparing");
+    expect(await infoVideoMux("abc")).toEqual({ autor: "yo", estado: "preparing" });
+  });
+
+  it("distingue listo y fallido", async () => {
+    muxResponde(undefined, "ready");
+    expect((await infoVideoMux("abc")).estado).toBe("ready");
+    muxResponde(undefined, "errored");
+    expect((await infoVideoMux("abc")).estado).toBe("errored");
+  });
+
+  it("id que Mux no conoce: estado desconocido, sin autor", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 404 })));
+    expect(await infoVideoMux("abc")).toEqual({ autor: null, estado: "desconocido" });
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("{}", { status: 400 })));
+    expect(await infoVideoMux("abc")).toEqual({ autor: null, estado: "desconocido" });
+  });
+
+  it("reutiliza la consulta que ya hizo el llamador", async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    expect(await puedeVerVistaPrevia("abc", "yo", { autor: "yo", estado: "ready" })).toBe(true);
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 });
