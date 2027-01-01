@@ -60,7 +60,7 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     "@prisma/client",
     "@prisma/client-runtime-utils",
-    "@prisma/adapter-neon",
+    "@prisma/adapter-pg",
     "@cursumi/shared",
   ],
 };

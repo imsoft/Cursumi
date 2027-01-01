@@ -1,4 +1,4 @@
-// Prisma Schema para Better Auth con Neon PostgreSQL
+// Prisma Schema para Better Auth con PostgreSQL
 
 generator client {
   provider = "prisma-client-js"

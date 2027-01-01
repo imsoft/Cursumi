@@ -130,7 +130,7 @@ export const GOVERNANCE_SEED_CONTENT: GovernanceContent = {
       tag: "Números",
       title: "Costos y unit economics",
       questions: [
-        { id: "num-1", q: "¿Cuáles son los costos fijos mensuales? (Vercel, Neon, Stripe, Resend, Cloudinary, Mux, dominios)", answer: "" },
+        { id: "num-1", q: "¿Cuáles son los costos fijos mensuales? (Vercel, Supabase, Stripe, Resend, Cloudinary, Mux, dominios)", answer: "" },
         { id: "num-2", q: "¿Cuánto cuesta servir un curso con video por alumno (Mux / Cloudinary)?", answer: "" },
         { id: "num-3", q: "¿Cuál es el margen real por venta tras Stripe, impuestos y comisión?", answer: "" },
         { id: "num-4", q: "¿A cuántas ventas al mes llegamos al punto de equilibrio?", answer: "" },

@@ -78,7 +78,7 @@ cursumi/
 │   │
 │   ├── lib/              # Utilidades y helpers
 │   │   ├── utils.ts      # Utilidades generales
-│   │   ├── db.ts         # Configuración de base de datos (Neon)
+│   │   ├── db.ts         # Configuración de base de datos (Supabase)
 │   │   └── stripe-calculator.ts
 │   │
 │   └── hooks/            # Custom React hooks
@@ -90,7 +90,7 @@ cursumi/
 │
 ├── docs/                 # Documentación del proyecto
 │   ├── PROJECT_STRUCTURE.md
-│   ├── NEON_SETUP.md
+│   ├── SUPABASE_SETUP.md
 │   └── README.md
 │
 ├── .env.local            # Variables de entorno (no se sube a Git)

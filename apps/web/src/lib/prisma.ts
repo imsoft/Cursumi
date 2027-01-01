@@ -1,5 +1,6 @@
 import { PrismaClient } from '../generated/prisma/client'
-import { PrismaNeon } from '@prisma/adapter-neon'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { poolConfig } from './database-url'
 
 const connectionString = process.env.DATABASE_URL
 
@@ -7,8 +8,7 @@ if (!connectionString) {
   throw new Error('DATABASE_URL no está definida en las variables de entorno')
 }
 
-// Crear el adapter de Neon
-const adapter = new PrismaNeon({ connectionString })
+const adapter = new PrismaPg(poolConfig(connectionString, process.env.DATABASE_CA_CERT))
 
 // SECURITY: los códigos de acceso (hash y texto en claro) se omiten por defecto
 // en TODAS las lecturas; solo las rutas del instructor los re-incluyen explícitamente.
