@@ -9,7 +9,7 @@
  */
 
 import { PrismaClient } from "../src/generated/prisma/client";
-import { PrismaNeon } from "@prisma/adapter-neon";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { readFileSync } from "fs";
 
 // ── Carga de variables de entorno ─────────────────────────────────────────────
@@ -31,7 +31,7 @@ if (!process.env.DATABASE_URL) {
   }
 }
 
-const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! });
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const prisma = new PrismaClient({ adapter } as any);
 

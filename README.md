@@ -2,7 +2,7 @@
 
 Plataforma de cursos virtuales, presenciales y en vivo: estudiantes exploran e inscriben cursos, instructores publican y cobran, administradores gestionan la plataforma. Incluye dashboard para organizaciones (B2B), pizarrón virtual para instructores, **blog** (marketing y paneles por rol) y catálogo de ubicaciones en México (estado y municipio INEGI) en formularios de perfil y cursos presenciales.
 
-**Stack:** Next.js 16 (App Router), React 19, Better Auth, Neon + Prisma 7, shadcn/ui + Tailwind CSS v4, editor enriquecido con **Lexical**. Vídeo con Mux, medios con Cloudinary, pagos con Stripe (Connect para instructores). Funciones de **IA para admin** (Google Gemini) opcionales vía API.
+**Stack:** Next.js 16 (App Router), React 19, Better Auth, Supabase (Postgres) + Prisma 7, shadcn/ui + Tailwind CSS v4, editor enriquecido con **Lexical**. Vídeo con Mux, medios con Cloudinary, pagos con Stripe (Connect para instructores). Funciones de **IA para admin** (Google Gemini) opcionales vía API.
 
 **Monorepo:** la web vive en `apps/web`; las apps nativas en `apps/ios` (Swift/SwiftUI) y `apps/android` (Kotlin/Compose); código compartido en `packages/shared`.
 
@@ -24,7 +24,7 @@ Plataforma de cursos virtuales, presenciales y en vivo: estudiantes exploran e i
 
    | Área | Variables |
    |------|-----------|
-   | **Base de datos** | `DATABASE_URL` — Neon; usa conexión **directa** para migraciones (`prisma migrate`). |
+   | **Base de datos** | `DATABASE_URL` y `DATABASE_CA_CERT` — Supabase; ver [docs/SUPABASE_SETUP.md](./docs/SUPABASE_SETUP.md). |
    | **Auth (obligatorio)** | `BETTER_AUTH_SECRET` (mín. 32 caracteres; p. ej. `openssl rand -base64 32`), `NEXT_PUBLIC_APP_URL` (URL pública **sin** barra final, p. ej. `http://localhost:3000` o `https://www.cursumi.com`). Opcional: `BETTER_AUTH_URL` si difiere de `NEXT_PUBLIC_APP_URL` en el servidor. |
    | **OAuth Google (opcional)** | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`. Si faltan, el login por email sigue funcionando y el botón de Google no se muestra. En Google Cloud Console, redirect URI: `https://TU-DOMINIO/api/auth/callback/google`. |
    | **Email** | Resend: `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (verificación de correo y recuperación de contraseña). Opcional: `CONTACT_INBOX_EMAIL` — bandeja del formulario `/contact` (por defecto `contacto@cursumi.com`; el destino debe estar permitido en tu cuenta Resend). |
@@ -77,7 +77,7 @@ Plataforma de cursos virtuales, presenciales y en vivo: estudiantes exploran e i
 ## Integraciones
 
 - **Autenticación:** Better Auth — email/contraseña (verificación de email obligatoria), Google opcional. API en `/api/auth/*`. Cookies y CSRF dependen de que `NEXT_PUBLIC_APP_URL` coincida con el dominio real; en Vercel también se considera `VERCEL_URL` para orígenes de confianza (`trustedOrigins` en `src/lib/auth.ts`).
-- **Base de datos:** Prisma + PostgreSQL (Neon). Modelos: usuarios, cursos, modalidades (virtual, presencial, live), sesiones, inscripciones, certificados, transacciones, notificaciones, organizaciones (B2B), blog, etc.
+- **Base de datos:** Prisma + PostgreSQL (Supabase). Modelos: usuarios, cursos, modalidades (virtual, presencial, live), sesiones, inscripciones, certificados, transacciones, notificaciones, organizaciones (B2B), blog, etc.
 - **Contenido enriquecido:** Lexical (`@lexical/*`) en editores (p. ej. lecciones, blog).
 - **Video:** Mux — subida y reproducción; rutas `/api/mux/*`.
 - **Medios (Cloudinary):** imágenes (portadas, avatares) y archivos **raw** (material de lección, materiales B2B). Firma en `POST /api/cloudinary/signature`; subida al cliente a `https://api.cloudinary.com/...` (debe estar permitido en CSP `connect-src`, ver `next.config.ts`). Respaldo: `POST /api/upload/attachment` y `/api/upload/course-cover` en servidor.

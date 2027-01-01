@@ -193,7 +193,7 @@ Cursumi Business es la solución para empresas que quieren capacitar a sus equip
 ### Stack técnico
 - **Frontend:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Autenticación:** Better Auth (email/password + Google OAuth)
-- **Base de datos:** Neon PostgreSQL (serverless)
+- **Base de datos:** PostgreSQL en Supabase
 - **ORM:** Prisma 7
 - **Pagos:** Stripe + Stripe Connect
 - **Video:** Mux (alojamiento, streaming adaptivo, thumbnails automáticos)
