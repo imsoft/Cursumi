@@ -383,6 +383,15 @@ export const PayoutStatus: {
 export type PayoutStatus = (typeof PayoutStatus)[keyof typeof PayoutStatus]
 
 
+export const SaleOrigin: {
+  instructor_link: 'instructor_link',
+  recommendation: 'recommendation',
+  cursumi: 'cursumi'
+};
+
+export type SaleOrigin = (typeof SaleOrigin)[keyof typeof SaleOrigin]
+
+
 export const ReferralStatus: {
   pending: 'pending',
   earned: 'earned',
@@ -514,6 +523,10 @@ export const TransactionStatus: typeof $Enums.TransactionStatus
 export type PayoutStatus = $Enums.PayoutStatus
 
 export const PayoutStatus: typeof $Enums.PayoutStatus
+
+export type SaleOrigin = $Enums.SaleOrigin
+
+export const SaleOrigin: typeof $Enums.SaleOrigin
 
 export type ReferralStatus = $Enums.ReferralStatus
 
@@ -5994,6 +6007,7 @@ export namespace Prisma {
     enrollments: number
     certificates: number
     transactions: number
+    originatedSales: number
     reviews: number
     notifications: number
     studentConversations: number
@@ -6020,6 +6034,7 @@ export namespace Prisma {
     enrollments?: boolean | UserCountOutputTypeCountEnrollmentsArgs
     certificates?: boolean | UserCountOutputTypeCountCertificatesArgs
     transactions?: boolean | UserCountOutputTypeCountTransactionsArgs
+    originatedSales?: boolean | UserCountOutputTypeCountOriginatedSalesArgs
     reviews?: boolean | UserCountOutputTypeCountReviewsArgs
     notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
     studentConversations?: boolean | UserCountOutputTypeCountStudentConversationsArgs
@@ -6089,6 +6104,13 @@ export namespace Prisma {
    * UserCountOutputType without action
    */
   export type UserCountOutputTypeCountTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TransactionWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountOriginatedSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TransactionWhereInput
   }
 
@@ -7248,6 +7270,7 @@ export namespace Prisma {
     enrollments?: boolean | User$enrollmentsArgs<ExtArgs>
     certificates?: boolean | User$certificatesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
+    originatedSales?: boolean | User$originatedSalesArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     studentConversations?: boolean | User$studentConversationsArgs<ExtArgs>
@@ -7349,6 +7372,7 @@ export namespace Prisma {
     enrollments?: boolean | User$enrollmentsArgs<ExtArgs>
     certificates?: boolean | User$certificatesArgs<ExtArgs>
     transactions?: boolean | User$transactionsArgs<ExtArgs>
+    originatedSales?: boolean | User$originatedSalesArgs<ExtArgs>
     reviews?: boolean | User$reviewsArgs<ExtArgs>
     notifications?: boolean | User$notificationsArgs<ExtArgs>
     studentConversations?: boolean | User$studentConversationsArgs<ExtArgs>
@@ -7389,6 +7413,10 @@ export namespace Prisma {
       enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
       certificates: Prisma.$CertificatePayload<ExtArgs>[]
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
+      /**
+       * Ventas que llegaron por su enlace o su código
+       */
+      originatedSales: Prisma.$TransactionPayload<ExtArgs>[]
       reviews: Prisma.$ReviewPayload<ExtArgs>[]
       notifications: Prisma.$NotificationPayload<ExtArgs>[]
       studentConversations: Prisma.$ConversationPayload<ExtArgs>[]
@@ -7850,6 +7878,7 @@ export namespace Prisma {
     enrollments<T extends User$enrollmentsArgs<ExtArgs> = {}>(args?: Subset<T, User$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     certificates<T extends User$certificatesArgs<ExtArgs> = {}>(args?: Subset<T, User$certificatesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CertificatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     transactions<T extends User$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    originatedSales<T extends User$originatedSalesArgs<ExtArgs> = {}>(args?: Subset<T, User$originatedSalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     reviews<T extends User$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, User$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     notifications<T extends User$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     studentConversations<T extends User$studentConversationsArgs<ExtArgs> = {}>(args?: Subset<T, User$studentConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -8480,6 +8509,30 @@ export namespace Prisma {
    * User.transactions
    */
   export type User$transactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Transaction
+     */
+    select?: TransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Transaction
+     */
+    omit?: TransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TransactionInclude<ExtArgs> | null
+    where?: TransactionWhereInput
+    orderBy?: TransactionOrderByWithRelationInput | TransactionOrderByWithRelationInput[]
+    cursor?: TransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TransactionScalarFieldEnum | TransactionScalarFieldEnum[]
+  }
+
+  /**
+   * User.originatedSales
+   */
+  export type User$originatedSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Transaction
      */
@@ -32849,6 +32902,7 @@ export namespace Prisma {
     amount: number | null
     platformFee: number | null
     instructorAmount: number | null
+    feePercent: number | null
     stripeFee: number | null
   }
 
@@ -32856,6 +32910,7 @@ export namespace Prisma {
     amount: number | null
     platformFee: number | null
     instructorAmount: number | null
+    feePercent: number | null
     stripeFee: number | null
   }
 
@@ -32872,6 +32927,9 @@ export namespace Prisma {
     platformFee: number | null
     instructorAmount: number | null
     couponCode: string | null
+    origin: $Enums.SaleOrigin | null
+    originUserId: string | null
+    feePercent: number | null
     stripeFee: number | null
     payoutStatus: $Enums.PayoutStatus | null
     stripeTransferId: string | null
@@ -32894,6 +32952,9 @@ export namespace Prisma {
     platformFee: number | null
     instructorAmount: number | null
     couponCode: string | null
+    origin: $Enums.SaleOrigin | null
+    originUserId: string | null
+    feePercent: number | null
     stripeFee: number | null
     payoutStatus: $Enums.PayoutStatus | null
     stripeTransferId: string | null
@@ -32916,6 +32977,9 @@ export namespace Prisma {
     platformFee: number
     instructorAmount: number
     couponCode: number
+    origin: number
+    originUserId: number
+    feePercent: number
     stripeFee: number
     payoutStatus: number
     stripeTransferId: number
@@ -32931,6 +32995,7 @@ export namespace Prisma {
     amount?: true
     platformFee?: true
     instructorAmount?: true
+    feePercent?: true
     stripeFee?: true
   }
 
@@ -32938,6 +33003,7 @@ export namespace Prisma {
     amount?: true
     platformFee?: true
     instructorAmount?: true
+    feePercent?: true
     stripeFee?: true
   }
 
@@ -32954,6 +33020,9 @@ export namespace Prisma {
     platformFee?: true
     instructorAmount?: true
     couponCode?: true
+    origin?: true
+    originUserId?: true
+    feePercent?: true
     stripeFee?: true
     payoutStatus?: true
     stripeTransferId?: true
@@ -32976,6 +33045,9 @@ export namespace Prisma {
     platformFee?: true
     instructorAmount?: true
     couponCode?: true
+    origin?: true
+    originUserId?: true
+    feePercent?: true
     stripeFee?: true
     payoutStatus?: true
     stripeTransferId?: true
@@ -32998,6 +33070,9 @@ export namespace Prisma {
     platformFee?: true
     instructorAmount?: true
     couponCode?: true
+    origin?: true
+    originUserId?: true
+    feePercent?: true
     stripeFee?: true
     payoutStatus?: true
     stripeTransferId?: true
@@ -33107,6 +33182,9 @@ export namespace Prisma {
     platformFee: number | null
     instructorAmount: number | null
     couponCode: string | null
+    origin: $Enums.SaleOrigin | null
+    originUserId: string | null
+    feePercent: number | null
     stripeFee: number | null
     payoutStatus: $Enums.PayoutStatus
     stripeTransferId: string | null
@@ -33148,6 +33226,9 @@ export namespace Prisma {
     platformFee?: boolean
     instructorAmount?: boolean
     couponCode?: boolean
+    origin?: boolean
+    originUserId?: boolean
+    feePercent?: boolean
     stripeFee?: boolean
     payoutStatus?: boolean
     stripeTransferId?: boolean
@@ -33157,6 +33238,7 @@ export namespace Prisma {
     updatedAt?: boolean
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
     referral?: boolean | Transaction$referralArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
@@ -33174,6 +33256,9 @@ export namespace Prisma {
     platformFee?: boolean
     instructorAmount?: boolean
     couponCode?: boolean
+    origin?: boolean
+    originUserId?: boolean
+    feePercent?: boolean
     stripeFee?: boolean
     payoutStatus?: boolean
     stripeTransferId?: boolean
@@ -33183,6 +33268,7 @@ export namespace Prisma {
     updatedAt?: boolean
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
 
@@ -33199,6 +33285,9 @@ export namespace Prisma {
     platformFee?: boolean
     instructorAmount?: boolean
     couponCode?: boolean
+    origin?: boolean
+    originUserId?: boolean
+    feePercent?: boolean
     stripeFee?: boolean
     payoutStatus?: boolean
     stripeTransferId?: boolean
@@ -33208,6 +33297,7 @@ export namespace Prisma {
     updatedAt?: boolean
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["transaction"]>
 
@@ -33224,6 +33314,9 @@ export namespace Prisma {
     platformFee?: boolean
     instructorAmount?: boolean
     couponCode?: boolean
+    origin?: boolean
+    originUserId?: boolean
+    feePercent?: boolean
     stripeFee?: boolean
     payoutStatus?: boolean
     stripeTransferId?: boolean
@@ -33233,21 +33326,24 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "enrollmentId" | "userId" | "courseId" | "amount" | "currency" | "status" | "stripePaymentId" | "stripeSessionId" | "platformFee" | "instructorAmount" | "couponCode" | "stripeFee" | "payoutStatus" | "stripeTransferId" | "paidOutAt" | "payoutNote" | "createdAt" | "updatedAt", ExtArgs["result"]["transaction"]>
+  export type TransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "enrollmentId" | "userId" | "courseId" | "amount" | "currency" | "status" | "stripePaymentId" | "stripeSessionId" | "platformFee" | "instructorAmount" | "couponCode" | "origin" | "originUserId" | "feePercent" | "stripeFee" | "payoutStatus" | "stripeTransferId" | "paidOutAt" | "payoutNote" | "createdAt" | "updatedAt", ExtArgs["result"]["transaction"]>
   export type TransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
     referral?: boolean | Transaction$referralArgs<ExtArgs>
   }
   export type TransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
   }
   export type TransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     enrollment?: boolean | Transaction$enrollmentArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
+    originUser?: boolean | Transaction$originUserArgs<ExtArgs>
     course?: boolean | CourseDefaultArgs<ExtArgs>
   }
 
@@ -33256,6 +33352,7 @@ export namespace Prisma {
     objects: {
       enrollment: Prisma.$EnrollmentPayload<ExtArgs> | null
       user: Prisma.$UserPayload<ExtArgs>
+      originUser: Prisma.$UserPayload<ExtArgs> | null
       course: Prisma.$CoursePayload<ExtArgs>
       referral: Prisma.$ReferralPayload<ExtArgs> | null
     }
@@ -33272,6 +33369,18 @@ export namespace Prisma {
       platformFee: number | null
       instructorAmount: number | null
       couponCode: string | null
+      /**
+       * Cómo llegó el alumno; null en ventas anteriores a que se registrara.
+       */
+      origin: $Enums.SaleOrigin | null
+      /**
+       * Dueño del enlace o código (instructor o quien recomendó); null si llegó por Cursumi.
+       */
+      originUserId: string | null
+      /**
+       * Porcentaje de Cursumi aplicado en esta venta. Dato interno: no mostrar a quien no es admin.
+       */
+      feePercent: number | null
       /**
        * Comisión que Stripe cobró por este pago, en centavos. La absorbe Cursumi.
        * Se lee del balance_transaction al confirmar el cobro; null si aún no se pudo leer.
@@ -33688,6 +33797,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     enrollment<T extends Transaction$enrollmentArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$enrollmentArgs<ExtArgs>>): Prisma__EnrollmentClient<$Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    originUser<T extends Transaction$originUserArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$originUserArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     course<T extends CourseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CourseDefaultArgs<ExtArgs>>): Prisma__CourseClient<$Result.GetResult<Prisma.$CoursePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     referral<T extends Transaction$referralArgs<ExtArgs> = {}>(args?: Subset<T, Transaction$referralArgs<ExtArgs>>): Prisma__ReferralClient<$Result.GetResult<Prisma.$ReferralPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
@@ -33731,6 +33841,9 @@ export namespace Prisma {
     readonly platformFee: FieldRef<"Transaction", 'Int'>
     readonly instructorAmount: FieldRef<"Transaction", 'Int'>
     readonly couponCode: FieldRef<"Transaction", 'String'>
+    readonly origin: FieldRef<"Transaction", 'SaleOrigin'>
+    readonly originUserId: FieldRef<"Transaction", 'String'>
+    readonly feePercent: FieldRef<"Transaction", 'Int'>
     readonly stripeFee: FieldRef<"Transaction", 'Int'>
     readonly payoutStatus: FieldRef<"Transaction", 'PayoutStatus'>
     readonly stripeTransferId: FieldRef<"Transaction", 'String'>
@@ -34155,6 +34268,25 @@ export namespace Prisma {
      */
     include?: EnrollmentInclude<ExtArgs> | null
     where?: EnrollmentWhereInput
+  }
+
+  /**
+   * Transaction.originUser
+   */
+  export type Transaction$originUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
   }
 
   /**
@@ -70509,6 +70641,9 @@ export namespace Prisma {
     platformFee: 'platformFee',
     instructorAmount: 'instructorAmount',
     couponCode: 'couponCode',
+    origin: 'origin',
+    originUserId: 'originUserId',
+    feePercent: 'feePercent',
     stripeFee: 'stripeFee',
     payoutStatus: 'payoutStatus',
     stripeTransferId: 'stripeTransferId',
@@ -71246,6 +71381,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'SaleOrigin'
+   */
+  export type EnumSaleOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaleOrigin'>
+    
+
+
+  /**
+   * Reference to a field of type 'SaleOrigin[]'
+   */
+  export type ListEnumSaleOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SaleOrigin[]'>
+    
+
+
+  /**
    * Reference to a field of type 'PayoutStatus'
    */
   export type EnumPayoutStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PayoutStatus'>
@@ -71391,6 +71540,7 @@ export namespace Prisma {
     enrollments?: EnrollmentListRelationFilter
     certificates?: CertificateListRelationFilter
     transactions?: TransactionListRelationFilter
+    originatedSales?: TransactionListRelationFilter
     reviews?: ReviewListRelationFilter
     notifications?: NotificationListRelationFilter
     studentConversations?: ConversationListRelationFilter
@@ -71441,6 +71591,7 @@ export namespace Prisma {
     enrollments?: EnrollmentOrderByRelationAggregateInput
     certificates?: CertificateOrderByRelationAggregateInput
     transactions?: TransactionOrderByRelationAggregateInput
+    originatedSales?: TransactionOrderByRelationAggregateInput
     reviews?: ReviewOrderByRelationAggregateInput
     notifications?: NotificationOrderByRelationAggregateInput
     studentConversations?: ConversationOrderByRelationAggregateInput
@@ -71494,6 +71645,7 @@ export namespace Prisma {
     enrollments?: EnrollmentListRelationFilter
     certificates?: CertificateListRelationFilter
     transactions?: TransactionListRelationFilter
+    originatedSales?: TransactionListRelationFilter
     reviews?: ReviewListRelationFilter
     notifications?: NotificationListRelationFilter
     studentConversations?: ConversationListRelationFilter
@@ -73328,6 +73480,9 @@ export namespace Prisma {
     platformFee?: IntNullableFilter<"Transaction"> | number | null
     instructorAmount?: IntNullableFilter<"Transaction"> | number | null
     couponCode?: StringNullableFilter<"Transaction"> | string | null
+    origin?: EnumSaleOriginNullableFilter<"Transaction"> | $Enums.SaleOrigin | null
+    originUserId?: StringNullableFilter<"Transaction"> | string | null
+    feePercent?: IntNullableFilter<"Transaction"> | number | null
     stripeFee?: IntNullableFilter<"Transaction"> | number | null
     payoutStatus?: EnumPayoutStatusFilter<"Transaction"> | $Enums.PayoutStatus
     stripeTransferId?: StringNullableFilter<"Transaction"> | string | null
@@ -73337,6 +73492,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     enrollment?: XOR<EnrollmentNullableScalarRelationFilter, EnrollmentWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    originUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     referral?: XOR<ReferralNullableScalarRelationFilter, ReferralWhereInput> | null
   }
@@ -73354,6 +73510,9 @@ export namespace Prisma {
     platformFee?: SortOrderInput | SortOrder
     instructorAmount?: SortOrderInput | SortOrder
     couponCode?: SortOrderInput | SortOrder
+    origin?: SortOrderInput | SortOrder
+    originUserId?: SortOrderInput | SortOrder
+    feePercent?: SortOrderInput | SortOrder
     stripeFee?: SortOrderInput | SortOrder
     payoutStatus?: SortOrder
     stripeTransferId?: SortOrderInput | SortOrder
@@ -73363,6 +73522,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     enrollment?: EnrollmentOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
+    originUser?: UserOrderByWithRelationInput
     course?: CourseOrderByWithRelationInput
     referral?: ReferralOrderByWithRelationInput
   }
@@ -73383,6 +73543,9 @@ export namespace Prisma {
     platformFee?: IntNullableFilter<"Transaction"> | number | null
     instructorAmount?: IntNullableFilter<"Transaction"> | number | null
     couponCode?: StringNullableFilter<"Transaction"> | string | null
+    origin?: EnumSaleOriginNullableFilter<"Transaction"> | $Enums.SaleOrigin | null
+    originUserId?: StringNullableFilter<"Transaction"> | string | null
+    feePercent?: IntNullableFilter<"Transaction"> | number | null
     stripeFee?: IntNullableFilter<"Transaction"> | number | null
     payoutStatus?: EnumPayoutStatusFilter<"Transaction"> | $Enums.PayoutStatus
     stripeTransferId?: StringNullableFilter<"Transaction"> | string | null
@@ -73392,6 +73555,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
     enrollment?: XOR<EnrollmentNullableScalarRelationFilter, EnrollmentWhereInput> | null
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    originUser?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     referral?: XOR<ReferralNullableScalarRelationFilter, ReferralWhereInput> | null
   }, "id" | "enrollmentId" | "stripeSessionId">
@@ -73409,6 +73573,9 @@ export namespace Prisma {
     platformFee?: SortOrderInput | SortOrder
     instructorAmount?: SortOrderInput | SortOrder
     couponCode?: SortOrderInput | SortOrder
+    origin?: SortOrderInput | SortOrder
+    originUserId?: SortOrderInput | SortOrder
+    feePercent?: SortOrderInput | SortOrder
     stripeFee?: SortOrderInput | SortOrder
     payoutStatus?: SortOrder
     stripeTransferId?: SortOrderInput | SortOrder
@@ -73439,6 +73606,9 @@ export namespace Prisma {
     platformFee?: IntNullableWithAggregatesFilter<"Transaction"> | number | null
     instructorAmount?: IntNullableWithAggregatesFilter<"Transaction"> | number | null
     couponCode?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
+    origin?: EnumSaleOriginNullableWithAggregatesFilter<"Transaction"> | $Enums.SaleOrigin | null
+    originUserId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
+    feePercent?: IntNullableWithAggregatesFilter<"Transaction"> | number | null
     stripeFee?: IntNullableWithAggregatesFilter<"Transaction"> | number | null
     payoutStatus?: EnumPayoutStatusWithAggregatesFilter<"Transaction"> | $Enums.PayoutStatus
     stripeTransferId?: StringNullableWithAggregatesFilter<"Transaction"> | string | null
@@ -75730,6 +75900,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -75780,6 +75951,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -75828,6 +76000,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -75878,6 +76051,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -77876,6 +78050,8 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -77885,6 +78061,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     enrollment?: EnrollmentCreateNestedOneWithoutTransactionInput
     user: UserCreateNestedOneWithoutTransactionsInput
+    originUser?: UserCreateNestedOneWithoutOriginatedSalesInput
     course: CourseCreateNestedOneWithoutTransactionsInput
     referral?: ReferralCreateNestedOneWithoutTransactionInput
   }
@@ -77902,6 +78079,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -77922,6 +78102,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77931,6 +78113,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     enrollment?: EnrollmentUpdateOneWithoutTransactionNestedInput
     user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    originUser?: UserUpdateOneWithoutOriginatedSalesNestedInput
     course?: CourseUpdateOneRequiredWithoutTransactionsNestedInput
     referral?: ReferralUpdateOneWithoutTransactionNestedInput
   }
@@ -77948,6 +78131,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -77971,6 +78157,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -77990,6 +78179,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -78012,6 +78203,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82231,6 +82425,13 @@ export namespace Prisma {
     not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
   }
 
+  export type EnumSaleOriginNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SaleOrigin | EnumSaleOriginFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSaleOriginNullableFilter<$PrismaModel> | $Enums.SaleOrigin | null
+  }
+
   export type EnumPayoutStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PayoutStatus | EnumPayoutStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PayoutStatus[] | ListEnumPayoutStatusFieldRefInput<$PrismaModel>
@@ -82256,6 +82457,9 @@ export namespace Prisma {
     platformFee?: SortOrder
     instructorAmount?: SortOrder
     couponCode?: SortOrder
+    origin?: SortOrder
+    originUserId?: SortOrder
+    feePercent?: SortOrder
     stripeFee?: SortOrder
     payoutStatus?: SortOrder
     stripeTransferId?: SortOrder
@@ -82269,6 +82473,7 @@ export namespace Prisma {
     amount?: SortOrder
     platformFee?: SortOrder
     instructorAmount?: SortOrder
+    feePercent?: SortOrder
     stripeFee?: SortOrder
   }
 
@@ -82285,6 +82490,9 @@ export namespace Prisma {
     platformFee?: SortOrder
     instructorAmount?: SortOrder
     couponCode?: SortOrder
+    origin?: SortOrder
+    originUserId?: SortOrder
+    feePercent?: SortOrder
     stripeFee?: SortOrder
     payoutStatus?: SortOrder
     stripeTransferId?: SortOrder
@@ -82307,6 +82515,9 @@ export namespace Prisma {
     platformFee?: SortOrder
     instructorAmount?: SortOrder
     couponCode?: SortOrder
+    origin?: SortOrder
+    originUserId?: SortOrder
+    feePercent?: SortOrder
     stripeFee?: SortOrder
     payoutStatus?: SortOrder
     stripeTransferId?: SortOrder
@@ -82320,6 +82531,7 @@ export namespace Prisma {
     amount?: SortOrder
     platformFee?: SortOrder
     instructorAmount?: SortOrder
+    feePercent?: SortOrder
     stripeFee?: SortOrder
   }
 
@@ -82331,6 +82543,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
     _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
+  }
+
+  export type EnumSaleOriginNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SaleOrigin | EnumSaleOriginFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSaleOriginNullableWithAggregatesFilter<$PrismaModel> | $Enums.SaleOrigin | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSaleOriginNullableFilter<$PrismaModel>
+    _max?: NestedEnumSaleOriginNullableFilter<$PrismaModel>
   }
 
   export type EnumPayoutStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -83846,6 +84068,13 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
   }
 
+  export type TransactionCreateNestedManyWithoutOriginUserInput = {
+    create?: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput> | TransactionCreateWithoutOriginUserInput[] | TransactionUncheckedCreateWithoutOriginUserInput[]
+    connectOrCreate?: TransactionCreateOrConnectWithoutOriginUserInput | TransactionCreateOrConnectWithoutOriginUserInput[]
+    createMany?: TransactionCreateManyOriginUserInputEnvelope
+    connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+  }
+
   export type ReviewCreateNestedManyWithoutUserInput = {
     create?: XOR<ReviewCreateWithoutUserInput, ReviewUncheckedCreateWithoutUserInput> | ReviewCreateWithoutUserInput[] | ReviewUncheckedCreateWithoutUserInput[]
     connectOrCreate?: ReviewCreateOrConnectWithoutUserInput | ReviewCreateOrConnectWithoutUserInput[]
@@ -84034,6 +84263,13 @@ export namespace Prisma {
     create?: XOR<TransactionCreateWithoutUserInput, TransactionUncheckedCreateWithoutUserInput> | TransactionCreateWithoutUserInput[] | TransactionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutUserInput | TransactionCreateOrConnectWithoutUserInput[]
     createMany?: TransactionCreateManyUserInputEnvelope
+    connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+  }
+
+  export type TransactionUncheckedCreateNestedManyWithoutOriginUserInput = {
+    create?: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput> | TransactionCreateWithoutOriginUserInput[] | TransactionUncheckedCreateWithoutOriginUserInput[]
+    connectOrCreate?: TransactionCreateOrConnectWithoutOriginUserInput | TransactionCreateOrConnectWithoutOriginUserInput[]
+    createMany?: TransactionCreateManyOriginUserInputEnvelope
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
   }
 
@@ -84293,6 +84529,20 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
     update?: TransactionUpdateWithWhereUniqueWithoutUserInput | TransactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TransactionUpdateManyWithWhereWithoutUserInput | TransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
+  }
+
+  export type TransactionUpdateManyWithoutOriginUserNestedInput = {
+    create?: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput> | TransactionCreateWithoutOriginUserInput[] | TransactionUncheckedCreateWithoutOriginUserInput[]
+    connectOrCreate?: TransactionCreateOrConnectWithoutOriginUserInput | TransactionCreateOrConnectWithoutOriginUserInput[]
+    upsert?: TransactionUpsertWithWhereUniqueWithoutOriginUserInput | TransactionUpsertWithWhereUniqueWithoutOriginUserInput[]
+    createMany?: TransactionCreateManyOriginUserInputEnvelope
+    set?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    disconnect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    delete?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    update?: TransactionUpdateWithWhereUniqueWithoutOriginUserInput | TransactionUpdateWithWhereUniqueWithoutOriginUserInput[]
+    updateMany?: TransactionUpdateManyWithWhereWithoutOriginUserInput | TransactionUpdateManyWithWhereWithoutOriginUserInput[]
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
   }
 
@@ -84665,6 +84915,20 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
     update?: TransactionUpdateWithWhereUniqueWithoutUserInput | TransactionUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: TransactionUpdateManyWithWhereWithoutUserInput | TransactionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
+  }
+
+  export type TransactionUncheckedUpdateManyWithoutOriginUserNestedInput = {
+    create?: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput> | TransactionCreateWithoutOriginUserInput[] | TransactionUncheckedCreateWithoutOriginUserInput[]
+    connectOrCreate?: TransactionCreateOrConnectWithoutOriginUserInput | TransactionCreateOrConnectWithoutOriginUserInput[]
+    upsert?: TransactionUpsertWithWhereUniqueWithoutOriginUserInput | TransactionUpsertWithWhereUniqueWithoutOriginUserInput[]
+    createMany?: TransactionCreateManyOriginUserInputEnvelope
+    set?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    disconnect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    delete?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+    update?: TransactionUpdateWithWhereUniqueWithoutOriginUserInput | TransactionUpdateWithWhereUniqueWithoutOriginUserInput[]
+    updateMany?: TransactionUpdateManyWithWhereWithoutOriginUserInput | TransactionUpdateManyWithWhereWithoutOriginUserInput[]
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
   }
 
@@ -86662,6 +86926,12 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type UserCreateNestedOneWithoutOriginatedSalesInput = {
+    create?: XOR<UserCreateWithoutOriginatedSalesInput, UserUncheckedCreateWithoutOriginatedSalesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOriginatedSalesInput
+    connect?: UserWhereUniqueInput
+  }
+
   export type CourseCreateNestedOneWithoutTransactionsInput = {
     create?: XOR<CourseCreateWithoutTransactionsInput, CourseUncheckedCreateWithoutTransactionsInput>
     connectOrCreate?: CourseCreateOrConnectWithoutTransactionsInput
@@ -86684,6 +86954,10 @@ export namespace Prisma {
     set?: $Enums.TransactionStatus
   }
 
+  export type NullableEnumSaleOriginFieldUpdateOperationsInput = {
+    set?: $Enums.SaleOrigin | null
+  }
+
   export type EnumPayoutStatusFieldUpdateOperationsInput = {
     set?: $Enums.PayoutStatus
   }
@@ -86704,6 +86978,16 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutTransactionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutTransactionsInput, UserUpdateWithoutTransactionsInput>, UserUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type UserUpdateOneWithoutOriginatedSalesNestedInput = {
+    create?: XOR<UserCreateWithoutOriginatedSalesInput, UserUncheckedCreateWithoutOriginatedSalesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutOriginatedSalesInput
+    upsert?: UserUpsertWithoutOriginatedSalesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutOriginatedSalesInput, UserUpdateWithoutOriginatedSalesInput>, UserUncheckedUpdateWithoutOriginatedSalesInput>
   }
 
   export type CourseUpdateOneRequiredWithoutTransactionsNestedInput = {
@@ -88628,6 +88912,13 @@ export namespace Prisma {
     not?: NestedEnumTransactionStatusFilter<$PrismaModel> | $Enums.TransactionStatus
   }
 
+  export type NestedEnumSaleOriginNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.SaleOrigin | EnumSaleOriginFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSaleOriginNullableFilter<$PrismaModel> | $Enums.SaleOrigin | null
+  }
+
   export type NestedEnumPayoutStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.PayoutStatus | EnumPayoutStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PayoutStatus[] | ListEnumPayoutStatusFieldRefInput<$PrismaModel>
@@ -88643,6 +88934,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTransactionStatusFilter<$PrismaModel>
     _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSaleOriginNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SaleOrigin | EnumSaleOriginFieldRefInput<$PrismaModel> | null
+    in?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.SaleOrigin[] | ListEnumSaleOriginFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumSaleOriginNullableWithAggregatesFilter<$PrismaModel> | $Enums.SaleOrigin | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumSaleOriginNullableFilter<$PrismaModel>
+    _max?: NestedEnumSaleOriginNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumPayoutStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -89107,6 +89408,8 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -89115,6 +89418,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     enrollment?: EnrollmentCreateNestedOneWithoutTransactionInput
+    originUser?: UserCreateNestedOneWithoutOriginatedSalesInput
     course: CourseCreateNestedOneWithoutTransactionsInput
     referral?: ReferralCreateNestedOneWithoutTransactionInput
   }
@@ -89131,6 +89435,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -89148,6 +89455,66 @@ export namespace Prisma {
 
   export type TransactionCreateManyUserInputEnvelope = {
     data: TransactionCreateManyUserInput | TransactionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TransactionCreateWithoutOriginUserInput = {
+    id?: string
+    amount: number
+    currency?: string
+    status?: $Enums.TransactionStatus
+    stripePaymentId?: string | null
+    stripeSessionId?: string | null
+    platformFee?: number | null
+    instructorAmount?: number | null
+    couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
+    stripeFee?: number | null
+    payoutStatus?: $Enums.PayoutStatus
+    stripeTransferId?: string | null
+    paidOutAt?: Date | string | null
+    payoutNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    enrollment?: EnrollmentCreateNestedOneWithoutTransactionInput
+    user: UserCreateNestedOneWithoutTransactionsInput
+    course: CourseCreateNestedOneWithoutTransactionsInput
+    referral?: ReferralCreateNestedOneWithoutTransactionInput
+  }
+
+  export type TransactionUncheckedCreateWithoutOriginUserInput = {
+    id?: string
+    enrollmentId?: string | null
+    userId: string
+    courseId: string
+    amount: number
+    currency?: string
+    status?: $Enums.TransactionStatus
+    stripePaymentId?: string | null
+    stripeSessionId?: string | null
+    platformFee?: number | null
+    instructorAmount?: number | null
+    couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
+    stripeFee?: number | null
+    payoutStatus?: $Enums.PayoutStatus
+    stripeTransferId?: string | null
+    paidOutAt?: Date | string | null
+    payoutNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referral?: ReferralUncheckedCreateNestedOneWithoutTransactionInput
+  }
+
+  export type TransactionCreateOrConnectWithoutOriginUserInput = {
+    where: TransactionWhereUniqueInput
+    create: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput>
+  }
+
+  export type TransactionCreateManyOriginUserInputEnvelope = {
+    data: TransactionCreateManyOriginUserInput | TransactionCreateManyOriginUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -89570,6 +89937,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -89619,6 +89987,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -89671,6 +90040,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -89719,6 +90089,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -90162,6 +90533,9 @@ export namespace Prisma {
     platformFee?: IntNullableFilter<"Transaction"> | number | null
     instructorAmount?: IntNullableFilter<"Transaction"> | number | null
     couponCode?: StringNullableFilter<"Transaction"> | string | null
+    origin?: EnumSaleOriginNullableFilter<"Transaction"> | $Enums.SaleOrigin | null
+    originUserId?: StringNullableFilter<"Transaction"> | string | null
+    feePercent?: IntNullableFilter<"Transaction"> | number | null
     stripeFee?: IntNullableFilter<"Transaction"> | number | null
     payoutStatus?: EnumPayoutStatusFilter<"Transaction"> | $Enums.PayoutStatus
     stripeTransferId?: StringNullableFilter<"Transaction"> | string | null
@@ -90169,6 +90543,22 @@ export namespace Prisma {
     payoutNote?: StringNullableFilter<"Transaction"> | string | null
     createdAt?: DateTimeFilter<"Transaction"> | Date | string
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
+  }
+
+  export type TransactionUpsertWithWhereUniqueWithoutOriginUserInput = {
+    where: TransactionWhereUniqueInput
+    update: XOR<TransactionUpdateWithoutOriginUserInput, TransactionUncheckedUpdateWithoutOriginUserInput>
+    create: XOR<TransactionCreateWithoutOriginUserInput, TransactionUncheckedCreateWithoutOriginUserInput>
+  }
+
+  export type TransactionUpdateWithWhereUniqueWithoutOriginUserInput = {
+    where: TransactionWhereUniqueInput
+    data: XOR<TransactionUpdateWithoutOriginUserInput, TransactionUncheckedUpdateWithoutOriginUserInput>
+  }
+
+  export type TransactionUpdateManyWithWhereWithoutOriginUserInput = {
+    where: TransactionScalarWhereInput
+    data: XOR<TransactionUpdateManyMutationInput, TransactionUncheckedUpdateManyWithoutOriginUserInput>
   }
 
   export type ReviewUpsertWithWhereUniqueWithoutUserInput = {
@@ -90596,6 +90986,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -90645,6 +91036,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -90856,6 +91248,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -90905,6 +91298,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -90968,6 +91362,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -91017,6 +91412,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -91064,6 +91460,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -91113,6 +91510,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -91176,6 +91574,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -91225,6 +91624,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -91273,6 +91673,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -91322,6 +91723,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -91385,6 +91787,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -91434,6 +91837,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -91480,6 +91884,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -91529,6 +91934,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -91592,6 +91998,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -91641,6 +92048,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -91688,6 +92096,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -91737,6 +92146,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -91800,6 +92210,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -91849,6 +92260,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -92012,6 +92424,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -92061,6 +92474,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -92274,6 +92688,8 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -92283,6 +92699,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     enrollment?: EnrollmentCreateNestedOneWithoutTransactionInput
     user: UserCreateNestedOneWithoutTransactionsInput
+    originUser?: UserCreateNestedOneWithoutOriginatedSalesInput
     referral?: ReferralCreateNestedOneWithoutTransactionInput
   }
 
@@ -92298,6 +92715,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -92633,6 +93053,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -92682,6 +93103,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -94461,6 +94883,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -94510,6 +94933,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -94723,6 +95147,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -94772,6 +95197,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -94913,6 +95339,7 @@ export namespace Prisma {
     instructorCourses?: CourseCreateNestedManyWithoutInstructorInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -94962,6 +95389,7 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedCreateNestedManyWithoutInstructorInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -95152,6 +95580,8 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -95160,6 +95590,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutTransactionsInput
+    originUser?: UserCreateNestedOneWithoutOriginatedSalesInput
     course: CourseCreateNestedOneWithoutTransactionsInput
     referral?: ReferralCreateNestedOneWithoutTransactionInput
   }
@@ -95176,6 +95607,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -95406,6 +95840,7 @@ export namespace Prisma {
     instructorCourses?: CourseUpdateManyWithoutInstructorNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -95455,6 +95890,7 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedUpdateManyWithoutInstructorNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -95665,6 +96101,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95673,6 +96111,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    originUser?: UserUpdateOneWithoutOriginatedSalesNestedInput
     course?: CourseUpdateOneRequiredWithoutTransactionsNestedInput
     referral?: ReferralUpdateOneWithoutTransactionNestedInput
   }
@@ -95689,6 +96128,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -95925,6 +96367,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -95974,6 +96417,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -96187,6 +96631,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -96236,6 +96681,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -96757,6 +97203,7 @@ export namespace Prisma {
     instructorCourses?: CourseCreateNestedManyWithoutInstructorInput
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -96806,6 +97253,7 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedCreateNestedManyWithoutInstructorInput
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -97013,6 +97461,7 @@ export namespace Prisma {
     instructorCourses?: CourseUpdateManyWithoutInstructorNestedInput
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -97062,6 +97511,7 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedUpdateManyWithoutInstructorNestedInput
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -97253,6 +97703,7 @@ export namespace Prisma {
     instructorCourses?: CourseCreateNestedManyWithoutInstructorInput
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -97302,6 +97753,7 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedCreateNestedManyWithoutInstructorInput
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -97326,6 +97778,109 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutTransactionsInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutTransactionsInput, UserUncheckedCreateWithoutTransactionsInput>
+  }
+
+  export type UserCreateWithoutOriginatedSalesInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    phone?: string | null
+    city?: string | null
+    state?: string | null
+    bio?: string | null
+    website?: string | null
+    linkedinUrl?: string | null
+    instagramUrl?: string | null
+    signatureUrl?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string | null
+    twoFactorEnabled?: boolean | null
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    instructorProfile?: InstructorProfileCreateNestedOneWithoutUserInput
+    instructorApplication?: InstructorApplicationCreateNestedOneWithoutUserInput
+    instructorCourses?: CourseCreateNestedManyWithoutInstructorInput
+    enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
+    certificates?: CertificateCreateNestedManyWithoutUserInput
+    transactions?: TransactionCreateNestedManyWithoutUserInput
+    reviews?: ReviewCreateNestedManyWithoutUserInput
+    notifications?: NotificationCreateNestedManyWithoutUserInput
+    studentConversations?: ConversationCreateNestedManyWithoutStudentInput
+    instructorConversations?: ConversationCreateNestedManyWithoutInstructorInput
+    sentMessages?: MessageCreateNestedManyWithoutSenderInput
+    hostedGames?: QuizGameCreateNestedManyWithoutHostInput
+    gameParticipations?: QuizGameParticipantCreateNestedManyWithoutUserInput
+    orgMemberships?: OrgMemberCreateNestedManyWithoutUserInput
+    courseNotes?: CourseNoteCreateNestedManyWithoutUserInput
+    sessionAnonymousQuestions?: SessionAnonymousQuestionCreateNestedManyWithoutAuthorInput
+    learningReflections?: LearningReflectionCreateNestedManyWithoutUserInput
+    wishlistItems?: WishlistItemCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenCreateNestedManyWithoutUserInput
+    referredBy?: UserCreateNestedOneWithoutReferralsInput
+    referrals?: UserCreateNestedManyWithoutReferredByInput
+    referralCommissions?: ReferralCreateNestedManyWithoutReferrerInput
+    referralEntry?: ReferralCreateNestedOneWithoutReferredUserInput
+    blogPosts?: BlogPostCreateNestedManyWithoutAuthorInput
+    twoFactor?: TwoFactorCreateNestedOneWithoutUserInput
+  }
+
+  export type UserUncheckedCreateWithoutOriginatedSalesInput = {
+    id?: string
+    name?: string | null
+    email: string
+    emailVerified?: boolean
+    image?: string | null
+    phone?: string | null
+    city?: string | null
+    state?: string | null
+    bio?: string | null
+    website?: string | null
+    linkedinUrl?: string | null
+    instagramUrl?: string | null
+    signatureUrl?: string | null
+    role?: $Enums.Role
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    referralCode?: string | null
+    referredById?: string | null
+    twoFactorEnabled?: boolean | null
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    instructorProfile?: InstructorProfileUncheckedCreateNestedOneWithoutUserInput
+    instructorApplication?: InstructorApplicationUncheckedCreateNestedOneWithoutUserInput
+    instructorCourses?: CourseUncheckedCreateNestedManyWithoutInstructorInput
+    enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+    certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
+    transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
+    studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
+    instructorConversations?: ConversationUncheckedCreateNestedManyWithoutInstructorInput
+    sentMessages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    hostedGames?: QuizGameUncheckedCreateNestedManyWithoutHostInput
+    gameParticipations?: QuizGameParticipantUncheckedCreateNestedManyWithoutUserInput
+    orgMemberships?: OrgMemberUncheckedCreateNestedManyWithoutUserInput
+    courseNotes?: CourseNoteUncheckedCreateNestedManyWithoutUserInput
+    sessionAnonymousQuestions?: SessionAnonymousQuestionUncheckedCreateNestedManyWithoutAuthorInput
+    learningReflections?: LearningReflectionUncheckedCreateNestedManyWithoutUserInput
+    wishlistItems?: WishlistItemUncheckedCreateNestedManyWithoutUserInput
+    pushSubscriptions?: PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
+    pushTokens?: PushTokenUncheckedCreateNestedManyWithoutUserInput
+    referrals?: UserUncheckedCreateNestedManyWithoutReferredByInput
+    referralCommissions?: ReferralUncheckedCreateNestedManyWithoutReferrerInput
+    referralEntry?: ReferralUncheckedCreateNestedOneWithoutReferredUserInput
+    blogPosts?: BlogPostUncheckedCreateNestedManyWithoutAuthorInput
+    twoFactor?: TwoFactorUncheckedCreateNestedOneWithoutUserInput
+  }
+
+  export type UserCreateOrConnectWithoutOriginatedSalesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutOriginatedSalesInput, UserUncheckedCreateWithoutOriginatedSalesInput>
   }
 
   export type CourseCreateWithoutTransactionsInput = {
@@ -97534,6 +98089,7 @@ export namespace Prisma {
     instructorCourses?: CourseUpdateManyWithoutInstructorNestedInput
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -97583,6 +98139,116 @@ export namespace Prisma {
     instructorCourses?: CourseUncheckedUpdateManyWithoutInstructorNestedInput
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
+    reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
+    studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
+    instructorConversations?: ConversationUncheckedUpdateManyWithoutInstructorNestedInput
+    sentMessages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    hostedGames?: QuizGameUncheckedUpdateManyWithoutHostNestedInput
+    gameParticipations?: QuizGameParticipantUncheckedUpdateManyWithoutUserNestedInput
+    orgMemberships?: OrgMemberUncheckedUpdateManyWithoutUserNestedInput
+    courseNotes?: CourseNoteUncheckedUpdateManyWithoutUserNestedInput
+    sessionAnonymousQuestions?: SessionAnonymousQuestionUncheckedUpdateManyWithoutAuthorNestedInput
+    learningReflections?: LearningReflectionUncheckedUpdateManyWithoutUserNestedInput
+    wishlistItems?: WishlistItemUncheckedUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUncheckedUpdateManyWithoutUserNestedInput
+    referrals?: UserUncheckedUpdateManyWithoutReferredByNestedInput
+    referralCommissions?: ReferralUncheckedUpdateManyWithoutReferrerNestedInput
+    referralEntry?: ReferralUncheckedUpdateOneWithoutReferredUserNestedInput
+    blogPosts?: BlogPostUncheckedUpdateManyWithoutAuthorNestedInput
+    twoFactor?: TwoFactorUncheckedUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUpsertWithoutOriginatedSalesInput = {
+    update: XOR<UserUpdateWithoutOriginatedSalesInput, UserUncheckedUpdateWithoutOriginatedSalesInput>
+    create: XOR<UserCreateWithoutOriginatedSalesInput, UserUncheckedCreateWithoutOriginatedSalesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutOriginatedSalesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutOriginatedSalesInput, UserUncheckedUpdateWithoutOriginatedSalesInput>
+  }
+
+  export type UserUpdateWithoutOriginatedSalesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedinUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instagramUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: NullableStringFieldUpdateOperationsInput | string | null
+    twoFactorEnabled?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    instructorProfile?: InstructorProfileUpdateOneWithoutUserNestedInput
+    instructorApplication?: InstructorApplicationUpdateOneWithoutUserNestedInput
+    instructorCourses?: CourseUpdateManyWithoutInstructorNestedInput
+    enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
+    certificates?: CertificateUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUpdateManyWithoutUserNestedInput
+    reviews?: ReviewUpdateManyWithoutUserNestedInput
+    notifications?: NotificationUpdateManyWithoutUserNestedInput
+    studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
+    instructorConversations?: ConversationUpdateManyWithoutInstructorNestedInput
+    sentMessages?: MessageUpdateManyWithoutSenderNestedInput
+    hostedGames?: QuizGameUpdateManyWithoutHostNestedInput
+    gameParticipations?: QuizGameParticipantUpdateManyWithoutUserNestedInput
+    orgMemberships?: OrgMemberUpdateManyWithoutUserNestedInput
+    courseNotes?: CourseNoteUpdateManyWithoutUserNestedInput
+    sessionAnonymousQuestions?: SessionAnonymousQuestionUpdateManyWithoutAuthorNestedInput
+    learningReflections?: LearningReflectionUpdateManyWithoutUserNestedInput
+    wishlistItems?: WishlistItemUpdateManyWithoutUserNestedInput
+    pushSubscriptions?: PushSubscriptionUpdateManyWithoutUserNestedInput
+    pushTokens?: PushTokenUpdateManyWithoutUserNestedInput
+    referredBy?: UserUpdateOneWithoutReferralsNestedInput
+    referrals?: UserUpdateManyWithoutReferredByNestedInput
+    referralCommissions?: ReferralUpdateManyWithoutReferrerNestedInput
+    referralEntry?: ReferralUpdateOneWithoutReferredUserNestedInput
+    blogPosts?: BlogPostUpdateManyWithoutAuthorNestedInput
+    twoFactor?: TwoFactorUpdateOneWithoutUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutOriginatedSalesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    website?: NullableStringFieldUpdateOperationsInput | string | null
+    linkedinUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    instagramUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    signatureUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referralCode?: NullableStringFieldUpdateOperationsInput | string | null
+    referredById?: NullableStringFieldUpdateOperationsInput | string | null
+    twoFactorEnabled?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    instructorProfile?: InstructorProfileUncheckedUpdateOneWithoutUserNestedInput
+    instructorApplication?: InstructorApplicationUncheckedUpdateOneWithoutUserNestedInput
+    instructorCourses?: CourseUncheckedUpdateManyWithoutInstructorNestedInput
+    enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+    certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
+    transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -97858,6 +98524,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
     instructorConversations?: ConversationCreateNestedManyWithoutInstructorInput
@@ -97907,6 +98574,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
     instructorConversations?: ConversationUncheckedCreateNestedManyWithoutInstructorInput
@@ -98071,6 +98739,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
     instructorConversations?: ConversationUpdateManyWithoutInstructorNestedInput
@@ -98120,6 +98789,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
     instructorConversations?: ConversationUncheckedUpdateManyWithoutInstructorNestedInput
@@ -98167,6 +98837,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
     instructorConversations?: ConversationCreateNestedManyWithoutInstructorInput
@@ -98216,6 +98887,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
     instructorConversations?: ConversationUncheckedCreateNestedManyWithoutInstructorInput
@@ -98279,6 +98951,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
     instructorConversations?: ConversationUpdateManyWithoutInstructorNestedInput
@@ -98328,6 +99001,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
     instructorConversations?: ConversationUncheckedUpdateManyWithoutInstructorNestedInput
@@ -98470,6 +99144,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     instructorConversations?: ConversationCreateNestedManyWithoutInstructorInput
@@ -98519,6 +99194,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     instructorConversations?: ConversationUncheckedCreateNestedManyWithoutInstructorInput
@@ -98571,6 +99247,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -98620,6 +99297,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -98810,6 +99488,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     instructorConversations?: ConversationUpdateManyWithoutInstructorNestedInput
@@ -98859,6 +99538,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     instructorConversations?: ConversationUncheckedUpdateManyWithoutInstructorNestedInput
@@ -98917,6 +99597,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -98966,6 +99647,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -99052,6 +99734,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -99101,6 +99784,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -99193,6 +99877,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -99242,6 +99927,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -99289,6 +99975,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -99338,6 +100025,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -99491,6 +100179,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -99540,6 +100229,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -99814,6 +100504,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -99863,6 +100554,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -99995,6 +100687,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -100044,6 +100737,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -100740,6 +101434,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -100789,6 +101484,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -100919,6 +101615,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -100968,6 +101665,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -102425,6 +103123,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -102474,6 +103173,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -102675,6 +103375,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -102724,6 +103425,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -102921,6 +103623,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -102970,6 +103673,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -103128,6 +103832,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -103177,6 +103882,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -103325,6 +104031,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -103374,6 +104081,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -103426,6 +104134,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -103475,6 +104184,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -103510,6 +104220,8 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -103519,6 +104231,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     enrollment?: EnrollmentCreateNestedOneWithoutTransactionInput
     user: UserCreateNestedOneWithoutTransactionsInput
+    originUser?: UserCreateNestedOneWithoutOriginatedSalesInput
     course: CourseCreateNestedOneWithoutTransactionsInput
   }
 
@@ -103535,6 +104248,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -103587,6 +104303,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -103636,6 +104353,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -103694,6 +104412,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -103743,6 +104462,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -103784,6 +104504,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -103793,6 +104515,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     enrollment?: EnrollmentUpdateOneWithoutTransactionNestedInput
     user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    originUser?: UserUpdateOneWithoutOriginatedSalesNestedInput
     course?: CourseUpdateOneRequiredWithoutTransactionsNestedInput
   }
 
@@ -103809,6 +104532,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -103845,6 +104571,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -103894,6 +104621,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -103957,6 +104685,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -104006,6 +104735,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -104053,6 +104783,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -104102,6 +104833,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -104165,6 +104897,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -104214,6 +104947,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -104261,6 +104995,7 @@ export namespace Prisma {
     enrollments?: EnrollmentCreateNestedManyWithoutStudentInput
     certificates?: CertificateCreateNestedManyWithoutUserInput
     transactions?: TransactionCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewCreateNestedManyWithoutUserInput
     notifications?: NotificationCreateNestedManyWithoutUserInput
     studentConversations?: ConversationCreateNestedManyWithoutStudentInput
@@ -104310,6 +105045,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedCreateNestedManyWithoutStudentInput
     certificates?: CertificateUncheckedCreateNestedManyWithoutUserInput
     transactions?: TransactionUncheckedCreateNestedManyWithoutUserInput
+    originatedSales?: TransactionUncheckedCreateNestedManyWithoutOriginUserInput
     reviews?: ReviewUncheckedCreateNestedManyWithoutUserInput
     notifications?: NotificationUncheckedCreateNestedManyWithoutUserInput
     studentConversations?: ConversationUncheckedCreateNestedManyWithoutStudentInput
@@ -104373,6 +105109,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -104422,6 +105159,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -104766,6 +105504,33 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
+    stripeFee?: number | null
+    payoutStatus?: $Enums.PayoutStatus
+    stripeTransferId?: string | null
+    paidOutAt?: Date | string | null
+    payoutNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type TransactionCreateManyOriginUserInput = {
+    id?: string
+    enrollmentId?: string | null
+    userId: string
+    courseId: string
+    amount: number
+    currency?: string
+    status?: $Enums.TransactionStatus
+    stripePaymentId?: string | null
+    stripeSessionId?: string | null
+    platformFee?: number | null
+    instructorAmount?: number | null
+    couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -105227,6 +105992,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -105235,6 +106002,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     enrollment?: EnrollmentUpdateOneWithoutTransactionNestedInput
+    originUser?: UserUpdateOneWithoutOriginatedSalesNestedInput
     course?: CourseUpdateOneRequiredWithoutTransactionsNestedInput
     referral?: ReferralUpdateOneWithoutTransactionNestedInput
   }
@@ -105251,6 +106019,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -105273,6 +106044,83 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
+    stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
+    payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
+    stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TransactionUpdateWithoutOriginUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+    stripePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    platformFee?: NullableIntFieldUpdateOperationsInput | number | null
+    instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
+    stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
+    payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
+    stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    enrollment?: EnrollmentUpdateOneWithoutTransactionNestedInput
+    user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    course?: CourseUpdateOneRequiredWithoutTransactionsNestedInput
+    referral?: ReferralUpdateOneWithoutTransactionNestedInput
+  }
+
+  export type TransactionUncheckedUpdateWithoutOriginUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    courseId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+    stripePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    platformFee?: NullableIntFieldUpdateOperationsInput | number | null
+    instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
+    stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
+    payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
+    stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
+    paidOutAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    payoutNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    referral?: ReferralUncheckedUpdateOneWithoutTransactionNestedInput
+  }
+
+  export type TransactionUncheckedUpdateManyWithoutOriginUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    enrollmentId?: NullableStringFieldUpdateOperationsInput | string | null
+    userId?: StringFieldUpdateOperationsInput | string
+    courseId?: StringFieldUpdateOperationsInput | string
+    amount?: IntFieldUpdateOperationsInput | number
+    currency?: StringFieldUpdateOperationsInput | string
+    status?: EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+    stripePaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeSessionId?: NullableStringFieldUpdateOperationsInput | string | null
+    platformFee?: NullableIntFieldUpdateOperationsInput | number | null
+    instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
+    couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -105680,6 +106528,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUpdateManyWithoutUserNestedInput
     transactions?: TransactionUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUpdateManyWithoutUserNestedInput
     notifications?: NotificationUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUpdateManyWithoutStudentNestedInput
@@ -105728,6 +106577,7 @@ export namespace Prisma {
     enrollments?: EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
     certificates?: CertificateUncheckedUpdateManyWithoutUserNestedInput
     transactions?: TransactionUncheckedUpdateManyWithoutUserNestedInput
+    originatedSales?: TransactionUncheckedUpdateManyWithoutOriginUserNestedInput
     reviews?: ReviewUncheckedUpdateManyWithoutUserNestedInput
     notifications?: NotificationUncheckedUpdateManyWithoutUserNestedInput
     studentConversations?: ConversationUncheckedUpdateManyWithoutStudentNestedInput
@@ -106052,6 +106902,9 @@ export namespace Prisma {
     platformFee?: number | null
     instructorAmount?: number | null
     couponCode?: string | null
+    origin?: $Enums.SaleOrigin | null
+    originUserId?: string | null
+    feePercent?: number | null
     stripeFee?: number | null
     payoutStatus?: $Enums.PayoutStatus
     stripeTransferId?: string | null
@@ -106325,6 +107178,8 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -106334,6 +107189,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     enrollment?: EnrollmentUpdateOneWithoutTransactionNestedInput
     user?: UserUpdateOneRequiredWithoutTransactionsNestedInput
+    originUser?: UserUpdateOneWithoutOriginatedSalesNestedInput
     referral?: ReferralUpdateOneWithoutTransactionNestedInput
   }
 
@@ -106349,6 +107205,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -106371,6 +107230,9 @@ export namespace Prisma {
     platformFee?: NullableIntFieldUpdateOperationsInput | number | null
     instructorAmount?: NullableIntFieldUpdateOperationsInput | number | null
     couponCode?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableEnumSaleOriginFieldUpdateOperationsInput | $Enums.SaleOrigin | null
+    originUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    feePercent?: NullableIntFieldUpdateOperationsInput | number | null
     stripeFee?: NullableIntFieldUpdateOperationsInput | number | null
     payoutStatus?: EnumPayoutStatusFieldUpdateOperationsInput | $Enums.PayoutStatus
     stripeTransferId?: NullableStringFieldUpdateOperationsInput | string | null

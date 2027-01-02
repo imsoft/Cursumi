@@ -1,17 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 import { esRutaProtegida } from "@/lib/rutas-protegidas";
+import { attributionCookieOptions, attributionFromUrl } from "@/lib/sale-origin";
 
 /**
  * Proxy para Next.js 16+ (antes "middleware").
  *
- * Dos responsabilidades:
+ * Tres responsabilidades:
  *  1. Guarda rápida de auth en el edge (solo comprueba la cookie; el layout valida
  *     la sesión real).
  *  2. Content-Security-Policy estricta basada en un nonce por request: elimina
  *     `'unsafe-inline'` de los scripts. Solo se ejecutan los scripts con el nonce
  *     (Next lo aplica a los suyos al leer la CSP del header del request) y los que
  *     estos carguen vía `'strict-dynamic'`.
+ *  3. Recordar 30 días el código de quien compartió un curso (`/courses/x?de=CODIGO`).
+ *     Se hace aquí y no en el navegador porque Safari borra a los 7 días las
+ *     cookies escritas con JavaScript.
  *
  * Notas CSP:
  *  - `'wasm-unsafe-eval'` en lugar de `'unsafe-eval'`: permite compilar
@@ -73,6 +77,11 @@ export async function proxy(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", csp);
+
+  const attribution = attributionFromUrl(request.nextUrl);
+  if (attribution) {
+    response.cookies.set(attribution.cookie, attribution.code, attributionCookieOptions());
+  }
   return response;
 }
 

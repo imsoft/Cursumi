@@ -4,6 +4,8 @@ import { Metadata } from "next";
 import { getCachedSession } from "@/lib/session";
 import { getInstructorEarnings } from "@/lib/instructor-service";
 import { getPlatformFeePercent } from "@/lib/platform-fee";
+import { getInstructorLinks } from "@/lib/sale-origin-server";
+import { InstructorLinksCard } from "@/components/instructor/instructor-links-card";
 import { InstructorEarningsClient } from "@/components/instructor/instructor-earnings-client";
 import { StripeConnectBanner } from "@/components/instructor/stripe-connect-banner";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -17,9 +19,10 @@ export default async function InstructorEarningsPage() {
   const session = await getCachedSession();
   if (!session) redirect("/login");
 
-  const [earnings, platformFeePercent] = await Promise.all([
+  const [earnings, platformFeePercent, share] = await Promise.all([
     getInstructorEarnings(session.user.id),
     getPlatformFeePercent(),
+    getInstructorLinks(session.user.id),
   ]);
 
   return (
@@ -27,6 +30,7 @@ export default async function InstructorEarningsPage() {
       <Suspense fallback={<Skeleton className="h-20 w-full rounded-2xl" />}>
         <StripeConnectBanner platformFeePercent={platformFeePercent} />
       </Suspense>
+      <InstructorLinksCard code={share.code} links={share.links} />
       <InstructorEarningsClient earnings={earnings} platformFeePercent={platformFeePercent} />
     </div>
   );

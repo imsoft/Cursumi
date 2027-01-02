@@ -1,3 +1,4 @@
+import { saleOriginLabel } from "@/lib/sale-origin";
 import { prisma } from "./prisma";
 import { claveMes, ultimosMeses } from "./fecha";
 
@@ -231,6 +232,10 @@ export type RecentTransactionRow = {
   amount: number;
   platformFee: number;
   stripeFee: number;
+  /** Cómo llegó el alumno, ya con texto para mostrar. */
+  origin: string;
+  /** Quien compartió el enlace, solo si no fue el instructor. */
+  originUser: string | null;
   date: string;
   status: string;
 };
@@ -293,6 +298,7 @@ export async function getAdminFinances(): Promise<AdminFinances> {
       orderBy: { createdAt: "desc" },
       include: {
         user: { select: { name: true } },
+        originUser: { select: { name: true } },
         course: { select: { title: true, instructor: { select: { name: true } } } },
       },
     }),
@@ -359,6 +365,8 @@ export async function getAdminFinances(): Promise<AdminFinances> {
     amount: t.amount,
     platformFee: t.platformFee ?? 0,
     stripeFee: t.stripeFee ?? 0,
+    origin: saleOriginLabel(t.origin, "admin"),
+    originUser: t.origin === "recommendation" ? (t.originUser?.name ?? "—") : null,
     date: t.createdAt.toISOString().slice(0, 10),
     status: t.status,
   }));
