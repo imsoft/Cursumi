@@ -414,6 +414,9 @@ exports.Prisma.TransactionScalarFieldEnum = {
   platformFee: 'platformFee',
   instructorAmount: 'instructorAmount',
   couponCode: 'couponCode',
+  origin: 'origin',
+  originUserId: 'originUserId',
+  feePercent: 'feePercent',
   stripeFee: 'stripeFee',
   payoutStatus: 'payoutStatus',
   stripeTransferId: 'stripeTransferId',
@@ -858,6 +861,12 @@ exports.TransactionStatus = exports.$Enums.TransactionStatus = {
   completed: 'completed',
   failed: 'failed',
   refunded: 'refunded'
+};
+
+exports.SaleOrigin = exports.$Enums.SaleOrigin = {
+  instructor_link: 'instructor_link',
+  recommendation: 'recommendation',
+  cursumi: 'cursumi'
 };
 
 exports.PayoutStatus = exports.$Enums.PayoutStatus = {

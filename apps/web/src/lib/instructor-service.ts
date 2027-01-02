@@ -1,6 +1,6 @@
 import { prisma } from "./prisma";
 import { claveMes, ultimosMeses } from "./fecha";
-import type { PayoutStatus } from "@/generated/prisma";
+import type { PayoutStatus, SaleOrigin } from "@/generated/prisma";
 
 export type MonthlyEarning = {
   month: string;
@@ -34,6 +34,8 @@ export type RecentTransaction = {
   /** Lo que le toca al instructor, en pesos. */
   netAmount: number;
   couponCode: string | null;
+  /** Cómo llegó el alumno; null en ventas anteriores a que se registrara. */
+  origin: SaleOrigin | null;
   payoutStatus: PayoutStatus;
   paidOutAt: string | null;
   createdAt: string;
@@ -115,6 +117,7 @@ export async function getInstructorEarnings(instructorId: string): Promise<Instr
         platformFee: true,
         instructorAmount: true,
         couponCode: true,
+        origin: true,
         payoutStatus: true,
         paidOutAt: true,
         createdAt: true,
@@ -182,6 +185,7 @@ export async function getInstructorEarnings(instructorId: string): Promise<Instr
         feePercent: t.amount > 0 ? Math.round((feeCents / t.amount) * 100) : 0,
         netAmount: toPesos(netCents),
         couponCode: t.couponCode ?? null,
+        origin: t.origin ?? null,
         payoutStatus,
         paidOutAt: t.paidOutAt ? new Date(t.paidOutAt).toISOString() : null,
         createdAt: t.createdAt.toISOString(),

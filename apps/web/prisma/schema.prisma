@@ -40,6 +40,8 @@ model User {
   enrollments           Enrollment[]       @relation("StudentEnrollments")
   certificates          Certificate[]
   transactions          Transaction[]
+  /// Ventas que llegaron por su enlace o su código
+  originatedSales       Transaction[] @relation("SaleOriginUser")
   reviews               Review[]
   notifications         Notification[]
   studentConversations  Conversation[]     @relation("StudentConversations")
@@ -216,6 +218,16 @@ enum PayoutStatus {
   pending
   transferred
   automatic
+}
+
+/// Cómo llegó el alumno a una venta. Se decide al iniciar el pago y no se recalcula.
+///  - instructor_link: abrió el enlace del instructor de ese curso, o escribió su código
+///  - recommendation: el enlace o código era de otra persona
+///  - cursumi: llegó por su cuenta (Google, catálogo, redes de Cursumi…)
+enum SaleOrigin {
+  instructor_link
+  recommendation
+  cursumi
 }
 
 enum ReferralStatus {
@@ -672,6 +684,12 @@ model Transaction {
   platformFee      Int?
   instructorAmount Int?
   couponCode       String?           // cupón aplicado al momento del pago
+  /// Cómo llegó el alumno; null en ventas anteriores a que se registrara.
+  origin           SaleOrigin?
+  /// Dueño del enlace o código (instructor o quien recomendó); null si llegó por Cursumi.
+  originUserId     String?
+  /// Porcentaje de Cursumi aplicado en esta venta. Dato interno: no mostrar a quien no es admin.
+  feePercent       Int?
   /// Comisión que Stripe cobró por este pago, en centavos. La absorbe Cursumi.
   /// Se lee del balance_transaction al confirmar el cobro; null si aún no se pudo leer.
   stripeFee        Int?
@@ -687,6 +705,7 @@ model Transaction {
 
   enrollment  Enrollment? @relation(fields: [enrollmentId], references: [id])
   user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  originUser  User?       @relation("SaleOriginUser", fields: [originUserId], references: [id], onDelete: SetNull)
   course      Course      @relation(fields: [courseId], references: [id], onDelete: Cascade)
   referral    Referral?
 
@@ -695,6 +714,7 @@ model Transaction {
   @@index([status])
   @@index([userId, courseId, status]) // acelera findFirst en checkout (pending transactions)
   @@index([payoutStatus])
+  @@index([originUserId])
 }
 
 // ─────────────────────────────────────────

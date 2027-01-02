@@ -6,6 +6,7 @@ import { stripe, calculateSplit } from "@/lib/stripe";
 import { getPlatformFeePercent } from "@/lib/platform-fee";
 import { handleApiError, requireSession } from "@/lib/api-helpers";
 import { checkRateLimitAsync } from "@/lib/rate-limit";
+import { resolveSaleOrigin } from "@/lib/sale-origin-server";
 import { canSplitAtCheckout, initialPayoutStatus } from "@/lib/payouts";
 
 const bodySchema = z.object({
@@ -42,6 +43,8 @@ export async function POST(req: NextRequest) {
       where: { id: courseId, status: "published" },
       select: {
         id: true,
+        slug: true,
+        instructorId: true,
         title: true,
         price: true,
         imageUrl: true,
@@ -104,18 +107,29 @@ export async function POST(req: NextRequest) {
       appliedCoupon = { code: coupon.code, discountPct: coupon.discountPct };
     }
 
-    // Si ya hay una sesión de pago pendiente CON EL MISMO CUPÓN, reutilizarla.
-    // Si el cupón cambió, la sesión vieja cobraría el precio equivocado:
-    // se expira y se crea una nueva.
+    // De dónde llegó el alumno: el último enlace que abrió de ESTE curso, o el
+    // código que escribió antes de pagar. Hoy no cambia la comisión.
+    const { origin, originUserId } = await resolveSaleOrigin({
+      cookies: req.cookies,
+      course,
+      buyerId: session.user.id,
+    });
+
+    // Si ya hay una sesión de pago pendiente CON EL MISMO CUPÓN Y ORIGEN,
+    // reutilizarla. Si el cupón cambió, la sesión vieja cobraría el precio
+    // equivocado; si cambió el origen, la venta quedaría a nombre de otro.
+    // En ambos casos se expira y se crea una nueva.
     const pendingTransaction = await prisma.transaction.findFirst({
       where: { userId: session.user.id, courseId, status: "pending" },
-      select: { id: true, stripeSessionId: true, couponCode: true },
+      select: { id: true, stripeSessionId: true, couponCode: true, origin: true, originUserId: true },
       orderBy: { createdAt: "desc" },
     });
     if (pendingTransaction?.stripeSessionId) {
       const sameCoupon =
         (pendingTransaction.couponCode ?? null) === (appliedCoupon?.code ?? null);
-      if (sameCoupon) {
+      const sameOrigin =
+        pendingTransaction.origin === origin && pendingTransaction.originUserId === originUserId;
+      if (sameCoupon && sameOrigin) {
         try {
           const existingSession = await stripe.checkout.sessions.retrieve(
             pendingTransaction.stripeSessionId
@@ -172,6 +186,9 @@ export async function POST(req: NextRequest) {
           platformFee,
           instructorAmount,
           couponCode: appliedCoupon?.code ?? null,
+          origin,
+          originUserId,
+          feePercent: platformFeePercent,
           payoutStatus: "none", // no se cobró nada: no hay parte que pagar
         },
       });
@@ -269,6 +286,9 @@ export async function POST(req: NextRequest) {
         platformFee,
         instructorAmount,
         couponCode: appliedCoupon?.code ?? null,
+        origin,
+        originUserId,
+        feePercent: platformFeePercent,
         payoutStatus: initialPayoutStatus({ instructorAmount, splitAtCheckout }),
       },
     });

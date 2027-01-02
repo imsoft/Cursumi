@@ -141,6 +141,10 @@ export default function FinancesPage() {
                         <div className="grid gap-1 text-sm text-muted-foreground">
                           <p>Instructor: {transaction.instructor}</p>
                           <p>Estudiante: {transaction.student}</p>
+                          <p>
+                            Cómo llegó: {transaction.origin}
+                            {transaction.originUser ? ` (${transaction.originUser})` : ""}
+                          </p>
                           <p className="text-xs">
                             {new Date(transaction.date).toLocaleDateString("es-MX", {
                               year: "numeric",

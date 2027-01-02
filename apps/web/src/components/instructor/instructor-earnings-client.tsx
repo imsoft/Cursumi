@@ -1,5 +1,6 @@
 "use client";
 
+import { saleOriginLabel } from "@/lib/sale-origin";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -67,12 +68,13 @@ export function InstructorEarningsClient({ earnings, platformFeePercent }: Instr
 
   // Export CSV Handler
   const handleExportCSV = () => {
-    const headers = ["ID Transaccion", "Fecha", "Estudiante", "Curso", "Cupon", "Cobrado (MXN)", "Comision Cursumi (MXN)", "% comision", "Tu parte (MXN)", "Estado del pago", "Fecha de pago"];
+    const headers = ["ID Transaccion", "Fecha", "Estudiante", "Curso", "Como llego", "Cupon", "Cobrado (MXN)", "Comision Cursumi (MXN)", "% comision", "Tu parte (MXN)", "Estado del pago", "Fecha de pago"];
     const rows = earnings.recentTransactions.map((tx) => [
       tx.id,
       new Date(tx.createdAt).toLocaleDateString("es-MX"),
       `"${tx.studentName.replace(/"/g, '""')}"`,
       `"${tx.courseTitle.replace(/"/g, '""')}"`,
+      `"${saleOriginLabel(tx.origin, "instructor")}"`,
       tx.couponCode ?? "",
       tx.amount,
       tx.feeAmount,
@@ -652,6 +654,9 @@ function TransactionRow({ tx }: { tx: RecentTransaction }) {
             <p className="text-xs text-muted-foreground truncate">
               {tx.courseTitle}
               {tx.couponCode ? ` · cupón ${tx.couponCode}` : ""}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Cómo llegó: {saleOriginLabel(tx.origin, "instructor")}
             </p>
           </div>
         </div>

@@ -28,6 +28,41 @@ export function CheckoutButton({ courseId, price, label, sessionId, disabled }: 
   } | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
 
+  // Código de quien recomendó el curso. No cambia el precio: solo registra a
+  // quién se le reconoce la venta (el servidor lo guarda en una cookie).
+  const [refInput, setRefInput] = useState("");
+  const [refChecking, setRefChecking] = useState(false);
+  const [refMessage, setRefMessage] = useState<string | null>(null);
+  const [refError, setRefError] = useState<string | null>(null);
+
+  const applyRefCode = async (): Promise<boolean> => {
+    setRefChecking(true);
+    setRefError(null);
+    setRefMessage(null);
+    try {
+      const res = await fetch("/api/sale-code", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseId, code: refInput.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setRefError(data.error ?? "Código inválido");
+        return false;
+      }
+      setRefMessage(
+        data.instructorName ? `Listo, es el código de ${data.instructorName}.` : "Listo, código guardado.",
+      );
+      setRefInput("");
+      return true;
+    } catch {
+      setRefError("No pudimos revisar el código. Intenta de nuevo.");
+      return false;
+    } finally {
+      setRefChecking(false);
+    }
+  };
+
   const discountedPrice = appliedCoupon
     ? Math.round(price * (1 - appliedCoupon.discountPct / 100))
     : price;
@@ -65,6 +100,11 @@ export function CheckoutButton({ courseId, price, label, sessionId, disabled }: 
   const handleCheckout = async () => {
     setLoading(true);
     setError(null);
+    // Si escribió un código y no tocó "Aplicar", se aplica aquí para no perderlo.
+    if (refInput.trim() && !(await applyRefCode())) {
+      setLoading(false);
+      return;
+    }
     // Evento de conversión: inicio de checkout (antes de redirigir a Stripe)
     track("checkout_started", {
       courseId,
@@ -92,6 +132,37 @@ export function CheckoutButton({ courseId, price, label, sessionId, disabled }: 
 
   return (
     <div className="flex flex-col gap-3 w-full">
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor={`ref-code-${courseId}`} className="text-sm font-medium text-foreground">
+          ¿Alguien te recomendó este curso?
+        </label>
+        <p className="text-xs text-muted-foreground">
+          Escribe el código del instructor o de quien te lo recomendó. Tú pagas lo mismo.
+        </p>
+        <div className="flex gap-2">
+          <Input
+            id={`ref-code-${courseId}`}
+            className="flex-1"
+            value={refInput}
+            onChange={(e) => { setRefInput(e.target.value.toUpperCase()); setRefError(null); }}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (refInput.trim()) applyRefCode(); } }}
+            placeholder="Código (opcional)"
+            autoComplete="off"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={applyRefCode}
+            disabled={!refInput.trim() || refChecking}
+          >
+            {refChecking ? <Loader2 className="h-4 w-4 animate-spin" /> : "Aplicar"}
+          </Button>
+        </div>
+        {refMessage && <p role="status" className="text-xs font-medium text-green-700 dark:text-green-400">{refMessage}</p>}
+        {refError && <p role="alert" className="text-xs text-destructive">{refError}</p>}
+      </div>
+
       {/* Coupon input */}
       {!appliedCoupon ? (
         <div className="flex gap-2">

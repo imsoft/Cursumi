@@ -13,7 +13,7 @@ export default function CookiesPage() {
     <div className="min-h-screen bg-background text-foreground">
       <main className="mx-auto max-w-3xl px-4 py-16">
         <h1 className="mb-2 text-3xl font-bold">Política de cookies</h1>
-        <p className="mb-8 text-sm text-muted-foreground">Última actualización: junio 2026</p>
+        <p className="mb-8 text-sm text-muted-foreground">Última actualización: enero 2027</p>
 
         <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8 text-sm leading-relaxed">
 
@@ -37,6 +37,11 @@ export default function CookiesPage() {
               <li>
                 <strong>De preferencias:</strong> recuerdan ajustes como el tema (claro/oscuro) o el
                 idioma para personalizar tu experiencia.
+              </li>
+              <li>
+                <strong>De origen de la compra:</strong> si abres el enlace con el que alguien te
+                compartió un curso, o escribes su código, lo recordamos 30 días para reconocerle la
+                venta si compras ese curso. Solo guardan ese código y no cambian lo que pagas.
               </li>
               <li>
                 <strong>Analíticas:</strong> nos permiten medir el uso de la Plataforma (páginas
